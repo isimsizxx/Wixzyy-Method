@@ -47,11 +47,23 @@ button {
 <p id="info">Video bekleniyor...</p>
 </div>
 
+
 <div class="panel">
-<h2>MP4 Export</h2>
-<p id="status">Video işleme motoru hazırlanıyor.</p>
-<button disabled>Dışa aktarma yakında</button>
+  <h2>MP4 Export</h2>
+
+  <p id="status">Video seçilmeyi bekliyor.</p>
+
+  <input
+    type="file"
+    id="videoInput"
+    accept="video/*"
+  >
+
+  <button id="exportButton" disabled>
+    MP4 Olarak Dışa Aktar
+  </button>
 </div>
+
 
 <script>
 const file = document.getElementById("file");
