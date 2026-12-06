@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wixzyy Method - FFmpeg Test</title>
+</head>
+<body style="background:#111;color:white;font-family:Arial;padding:24px">
+  <h1>Wixzyy Method</h1>
+  <p>FFmpeg yükleme testi</p>
+  <p id="status">FFmpeg kontrol ediliyor...</p>
+
+  <script type="module">
+    import { FFmpeg } from
+      "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
+
+    const status = document.getElementById("status");
+
+    try {
+      const ffmpeg = new FFmpeg();
+      status.textContent = "FFmpeg kütüphanesi yüklendi. Motor henüz başlatılmadı.";
+    } catch (error) {
+      status.textContent = "Yükleme hatası: " + error.message;
+    }
+  </script>
+</body>
+</html>
