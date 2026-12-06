@@ -11,7 +11,7 @@ async function loadFFmpeg() {
   const baseURL =
     "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
 
-  await ffmpeg.load({
+  await ffmpeg.load({status.textContent = "FFmpeg yükleniyor...";
     coreURL: await toBlobURL(
       `${baseURL}/ffmpeg-core.js`,
       "text/javascript"
