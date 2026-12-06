@@ -28,7 +28,9 @@ async function loadFFmpeg() {
 const status = document.getElementById("status");
 const videoInput = document.getElementById("videoInput");
 const exportButton = document.getElementById("exportButton");
-
+videoInput.addEventListener("change", () => {
+  exportButton.disabled = !videoInput.files.length;
+});
 exportButton.addEventListener("click", async () => {
   try {
     exportButton.disabled = true;
