@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wixzyy Method</title>
+<style>
+body {
+  background: #10121c;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 22px;
+}
+h1 { color: #8b9cff; }
+.panel {
+  background: #202438;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 18px;
+}
+video {
+  width: 100%;
+  max-height: 320px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+button {
+  background: #8294ff;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Wixzyy Method</h1>
+<p>Video Quality & Smoothness Engine</p>
+
+<div class="panel">
+<h2>Video yükle</h2>
+<input type="file" id="file" accept="video/*">
+<video id="preview" controls playsinline></video>
+<p id="info">Video bekleniyor...</p>
+</div>
+
+<div class="panel">
+<h2>MP4 Export</h2>
+<p id="status">Video işleme motoru hazırlanıyor.</p>
+<button disabled>Dışa aktarma yakında</button>
+</div>
+
+<script>
+const file = document.getElementById("file");
+const preview = document.getElementById("preview");
+const info = document.getElementById("info");
+
+file.addEventListener("change", () => {
+  const selected = file.files[0];
+  if (!selected) return;
+
+  preview.src = URL.createObjectURL(selected);
+
+  preview.onloadedmetadata = () => {
+    info.textContent =
+      "Çözünürlük: " +
+      preview.videoWidth + " × " +
+      preview.videoHeight;
+  };
+});
+</script>
+
+</body>
+</html>
