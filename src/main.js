@@ -67,7 +67,8 @@ exportButton.addEventListener("click", async () => {
 
     status.textContent = "MP4 dışa aktarma tamamlandı!";
   } catch (error) {
-    status.textContent = "Hata: " + error.message;
+    console.error("FFmpeg hatası:", error);
+    status.textContent = "Hata: " + String(error);
   } finally {
     exportButton.disabled = false;
   }
